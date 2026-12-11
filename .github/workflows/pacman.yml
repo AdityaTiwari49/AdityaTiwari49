@@ -8,6 +8,11 @@ on:
     branches:
       - main
 
+# Serialize runs that publish to the same output branch.
+concurrency:
+  group: pacman-output
+  cancel-in-progress: false
+
 jobs:
   generate:
     permissions:
